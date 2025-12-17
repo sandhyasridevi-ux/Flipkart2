@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Flipkart Speakers Clone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"/>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Roboto',sans-serif
+}
+body{
+  background:#f1f3f6
+}
+
+/* NAVBAR */
+.navBar{
+  height:56px;
+  background:#2874f0;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  padding:0 24px
+}
+.logo{
+  font-size:20px;
+  font-weight:700
+}
+.searchBox{
+  flex:1;
+  margin:0 20px;
+  display:flex
+}
+.searchBox input{
+  width:100%;
+  height:36px;
+  border:none;
+  padding:0 12px
+}
+.searchBox button{
+  width:44px;
+  border:none;
+  background:#fff;
+  color:#2874f0
+}
+.navActions span{
+  margin-left:20px
+}
+
+/* MENU */
+.menu{
+  background:#fff;
+  display:flex;
+  gap:30px;
+  justify-content:center;
+  padding:10px 40px;
+  font-weight:500
+}
+.menu div{cursor:pointer}
+.menu div:hover{color:#2874f0}
+
+/* LAYOUT */
+.container{
+  display:flex;
+  max-width:1400px;
+  margin:20px auto
+}
+
+/* FILTERS */
+.filters {
+  width: 260px;
+  background: #fff;
+  padding: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.filters h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.filter-block {
+  border-top: 1px solid #e0e0e0;
+  padding: 12px 0;
+}
+
+.filter-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #212121;
+  margin-bottom: 8px;
+}
+
+.category-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.category-list li {
+  padding: 4px 0;
+  color: #555;
+}
+
+.category-list .active {
+  color: #2874f0;
+  font-weight: 600;
+}
+
+.category-list .sub {
+  padding-left: 16px;
+  font-size: 12px;
+}
+
+.price-range {
+  width: 100%;
+  margin: 8px 0;
+}
+
+.price-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.price-inputs input {
+  width: 80px;
+  padding: 4px;
+  font-size: 12px;
+  border: 1px solid #ccc;
+}
+
+label {
+  display: block;
+  margin: 6px 0;
+  cursor: pointer;
+}
+
+.assured img {
+  height: 20px;
+  vertical-align: middle;
+}
+/* PRODUCTS */
+.products{
+  flex:1;
+  margin-left:16px;
+  background:#fff;
+  padding:16px
+}
+
+/* CATEGORY HEADER */
+.breadcrumb{
+  font-size:12px;
+  color:#878787;
+  margin-bottom:8px
+}
+.breadcrumb span{
+  color:#2874f0;
+  cursor:pointer
+}
+
+.categoryDesc{
+  font-size:13px;
+  color:#555;
+  line-height:1.4;
+  margin-bottom:10px
+}
+
+.countRow{
+  font-size:14px;
+  margin-bottom:10px
+}
+
+.sortRow{
+  display:flex;
+  gap:20px;
+  font-size:14px;
+  border-bottom:1px solid #e0e0e0;
+  padding-bottom:10px;
+  margin-bottom:20px
+}
+.sortRow span{
+  cursor:pointer;
+  color:#555
+}
+.sortRow span.active{
+  color:#2874f0;
+  font-weight:500;
+  border-bottom:2px solid #2874f0;
+  padding-bottom:10px
+}
+
+/* PRODUCT GRID */
+.productGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px
+}
+
+.product{
+  padding:12px;
+  border:1px solid #e0e0e0;
+  cursor:pointer;
+  background:#fff
+}
+.product:hover{
+  box-shadow:0 2px 8px rgba(0,0,0,.15)
+}
+.product img{
+  width:100%;
+  height:200px;
+  object-fit:contain;
+  margin-bottom:10px
+}
+.title{
+  font-size:14px;
+  height:36px;
+  overflow:hidden
+}
+.ratingBox{
+  display:inline-flex;
+  align-items:center;
+  background:#388e3c;
+  color:#fff;
+  font-size:12px;
+  padding:2px 6px;
+  border-radius:3px;
+  margin:6px 0
+}
+.priceRow{
+  margin-top:6px
+}
+.price{
+  font-size:16px;
+  font-weight:700
+}
+.oldPrice{
+  text-decoration:line-through;
+  color:#878787;
+  font-size:13px;
+  margin-left:6px
+}
+.discount{
+  color:#388e3c;
+  font-size:13px;
+  margin-left:6px
+}
+
+/* PAGINATION */
+
+.pageBar{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin: 30px 0 20px;
+  font-size: 14px;
+}
+
+.pageInfo{
+  justify-self: start; 
+  color: #555;
+}
+.paginationWrap{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:30px 0 20px;
+  font-size:14px
+}
+.pagination{
+  display:flex;
+  gap:10px;
+  align-items:center
+}
+.pagination span{
+  padding:6px 10px;
+  border-radius:50%;
+  cursor:pointer;
+  color:#2874f0
+}
+.pagination span.active{
+  background:#2874f0;
+  color:#fff
+}
+.pagination .next{
+  border-radius:4px;
+  font-weight:500
+}
+
+/* FEEDBACK */
+.feedbackRow{
+  display:flex;
+  align-items:center;
+  gap:15px;
+  font-size:14px;
+  padding-top:15px;
+  border-top:1px solid #e0e0e0
+}
+.feedbackRow button{
+  padding:4px 14px;
+  border:1px solid #c2c2c2;
+  background:#fff;
+  cursor:pointer
+}
+.feedbackRow button:hover{
+  background:#f1f3f6
+}
+
+/* FOOTER */
+footer{
+  background:#172337;
+  color:#fff;
+  margin-top:40px;
+  font-size:12px;
+}
+.footerTop{
+  max-width:1400px;
+  margin:auto;
+  padding:40px 30px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr) 1px 1.2fr 1.2fr;
+  gap:30px;
+}
+.footerCol h4{
+  color:#878787;
+  margin-bottom:12px;
+}
+.footerCol a{
+  display:block;
+  color:#fff;
+  margin:6px 0;
+  text-decoration:none;
+}
+.footerDivider{
+  background:#454d5e;
+}
+.footerAddress{
+  line-height:1.6;
+}
+.footerAddress span{
+  color:#2874f0;
+}
+.social i{
+  margin-right:12px;
+  cursor:pointer;
+  font-size:16px;
+}
+.footerBottom{
+  border-top:1px solid #454d5e;
+  padding:15px 0;
+}
+.footerBottomRow{
+  max-width:1400px;
+  margin:auto;
+  padding:0 30px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.footerLinks span{
+  margin-right:20px;
+}
+.footerLinks i{
+  color:#fdd835;
+  margin-right:6px;
+}
+.payment img{
+  height:20px;
+  margin-left:6px;
+  background:#fff;
+  padding:2px;
+  border-radius:2px;
+}
+</style> 
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navBar">
+  <div class="logo">Flipkart</div>
+  <div class="searchBox">
+    <input placeholder="Search for products, brands and more">
+    <button><i class="fa fa-search"></i></button>
+  </div>
+  <div class="navActions">
+    <span>Login</span>
+    <span>Become a Seller</span>
+    <span><i class="fa fa-cart-shopping"></i> Cart</span>
+  </div>
+</div>
+
+<!-- MENU -->
+<div class="menu">
+  <div>Electronics</div>
+  <div>TVs & Appliances</div>
+  <div>Men</div>
+  <div>Women</div>
+  <div>Baby & Kids</div>
+</div>
+
+<div class="container">
+
+<div class="filters">
+  <h3>Filters</h3>
+
+  <!-- Categories -->
+  <div class="filter-block">
+    <div class="filter-title">CATEGORIES</div>
+    <ul class="category-list">
+      <li>◀ Audio & Video</li>
+      <li class="active">▾ Speakers</li>
+      <li class="sub">Portable Audio</li>
+      <li class="sub">Home Audio</li>
+    </ul>
+  </div>
+
+  <!-- Type -->
+  <div class="filter-block">
+    <div class="filter-title">TYPE</div>
+  </div>
+
+  <!-- Brand -->
+  <div class="filter-block">
+    <div class="filter-title">BRAND</div>
+  </div>
+
+  <!-- Configuration -->
+  <div class="filter-block">
+    <div class="filter-title">CONFIGURATION</div>
+  </div>
+
+  <!-- Wired/Wireless -->
+  <div class="filter-block">
+    <div class="filter-title">WIRED/WIRELESS</div>
+  </div>
+
+  <!-- Color -->
+  <div class="filter-block">
+    <div class="filter-title">COLOR</div>
+  </div>
+
+  <!-- Wattage -->
+  <div class="filter-block">
+    <div class="filter-title">WATTAGE</div>
+  </div>
+
+  <!-- Price -->
+  <div class="filter-block">
+    <div class="filter-title">PRICE</div>
+    <input type="range" min="0" max="25000" class="price-range">
+    <div class="price-inputs">
+      <input type="text" placeholder="Min">
+      <span>to</span>
+      <input type="text" placeholder="25000+">
+    </div>
+  </div>
+
+  <!-- Discount -->
+  <div class="filter-block">
+    <div class="filter-title">DISCOUNT</div>
+  </div>
+
+  <!-- Customer Ratings -->
+  <div class="filter-block">
+    <div class="filter-title">CUSTOMER RATINGS</div>
+    <label><input type="checkbox"> 4★ & above</label>
+    <label><input type="checkbox"> 3★ & above</label>
+    <label><input type="checkbox"> 2★ & above</label>
+    <label><input type="checkbox"> 1★ & above</label>
+  </div>
+
+  <!-- Assured -->
+  <div class="filter-block assured">
+    <label>
+      <input type="checkbox">
+      <img src="https://rukminim2.flixcart.com/www/100/28/promos/01/02/2019/ccda5a68-4f2a-4c68-9b9f-7b77eae05c74.png">
+    </label>
+  </div>
+
+  <!-- Features -->
+  <div class="filter-block">
+    <div class="filter-title">FEATURES</div>
+  </div>
+
+  <!-- Offers -->
+  <div class="filter-block">
+    <div class="filter-title">OFFERS</div>
+    <label><input type="checkbox"> Special Price</label>
+    <label><input type="checkbox"> Buy More, Save More</label>
+  </div>
+
+  <!-- GST -->
+  <div class="filter-block">
+    <div class="filter-title">GST INVOICE AVAILABLE</div>
+  </div>
+</div>
+<!-- PRODUCTS -->
+<section class="products">
+
+  <div class="breadcrumb">
+    <span>Home</span> › <span>Audio & Video</span> › Speakers
+  </div>
+
+  <div class="categoryDesc">
+    Whether you're lounging at home or having a house party, music can instantly cheer you up.
+    Choose from Bluetooth speakers, soundbars and home audio systems.
+  </div>
+
+  <div class="countRow">
+    <b>Speakers</b> (Showing 1 – 8 products)
+  </div>
+
+  <div class="sortRow">
+    <span class="active">Popularity</span>
+    <span>Price -- Low to High</span>
+    <span>Price -- High to Low</span>
+    <span>Newest First</span>
+    <span>Discount</span>
+  </div>
+
+  <div class="productGrid" id="productGrid"></div>
+
+  <!-- PAGINATION -->
+  <div class="pageBar">
+  <div class="pageInfo">Page 1 of 36</div>
+
+  <div class="pagination">
+    <span class="active">1</span>
+    <span>2</span><span>3</span><span>4</span><span>5</span>
+    <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+    <span class="next">NEXT</span>
+  </div>
+</div>
+
+  <!-- FEEDBACK -->
+  <div class="feedbackRow">
+    <span>Did you find what you were looking for?</span>
+    <button>Yes</button>
+    <button>No</button>
+  </div>
+
+</section>
+</div>
+
+<footer>
+    <div class="footerTop">
+        <div class="footerCol">
+            <h4>ABOUT</h4>
+            <a>Contact  Us</a><a>About</a><a>Careers</a>
+            <a>Flipkart Stories</a><a>Press</a>
+        </div>
+        <div class="footerCol">
+           <h4>GroUP COMPANIES</h4>
+           <a>Myntra</a><a>Cleartrip</a><a>Shopsy</a>
+        </div>
+        <div class="footerCol">
+            <h4>HEP</h4>
+            <a>Payments</a><a>Shipping</a><a>Cancellation & Returns</a><a>FAQ</a>
+        </div>
+        <div class="footerCol">
+            <h4>CONSUMER POLICY</h4>
+            <a>Terms of Use</a><a>Privacy</a><a>Security</a>
+        </div>
+        <div class="footerDivider"></div>
+    <div class="footerAddress">
+      <h4>Mail Us:</h4>
+      Flipkart Internet Pvt Ltd, Bengaluru<br>
+      <div class="social">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-x-twitter"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-instagram"></i>
+      </div>
+    </div>
+    <div class="footerAddress">
+      <h4>Registered Office</h4>
+      CIN : U51109KA2012PTC066107<br>
+      Telephone: <span>044-45614700</span>
+    </div>
+  </div>
+
+   <div class="footerBottom">
+    <div class="footerBottomRow">
+      <div class="footerLinks">
+        <span><i class="fa fa-store"></i>Become a Seller</span>
+        <span><i class="fa fa-bullhorn"></i>Advertise</span>
+        <span><i class="fa fa-gift"></i>Gift Cards</span>
+      </div>
+      <div>© 2007-2025 Flipkart.com</div>
+      <div class="payment">
+        <img src="https://img.icons8.com/color/48/visa.png">
+        <img src="https://img.icons8.com/color/48/mastercard.png">
+        <img src="https://img.icons8.com/color/48/rupay.png">
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const products = [
+  {title:"PTon Fusion Beam 16W Stereo Sound Speaker",price:699,old:3199,discount:"78% off",rating:3.1,img:"https://m.media-amazon.com/images/I/61bImlpPptL._AC_UF1000,1000_QL80_.jpg"},
+  {title:"Mivi Fort S80 Soundbar",price:2499,old:7999,discount:"68% off",rating:4.3,img:"https://rukminim2.flixcart.com/image/300/300/xif0q/speaker/1/e/s/-original-imagtj6pre88cqqh.jpeg"},
+  {title:"Mivi Fort H350 5.1 Channel",price:5499,old:34999,discount:"84% off",rating:4.1,img:"https://m.media-amazon.com/images/I/81RFeLeHK5L.jpg"},
+  {title:"Shivana Mini Boost 4",price:277,old:1999,discount:"86% off",rating:3.7,img:"https://m.media-amazon.com/images/I/616dhQBNJrL.jpg"},
+  {title:"Frontech Premium USB Speaker",price:348,old:600,discount:"42% off",rating:3.6,img:"https://m.media-amazon.com/images/I/81NiGVEXqDL._AC_UF350,350_QL80_.jpg"},
+  {title:"GOVO Gosurround 620",price:2199,old:11999,discount:"81% off",rating:3.4,img:"https://m.media-amazon.com/images/I/716cLwFDtlL.jpg"},
+  {title:"Shivana Mini Boost Speaker",price:272,old:1999,discount:"86% off",rating:3.8,img:"https://rukminim2.flixcart.com/image/480/640/xif0q/speaker/home-audio-speaker/s/8/0/mini-boost-4-bluetooth-speaker-wireless-pocket-size-m4-2-shivana-original-imah9a7bt3ckhhcy.jpeg?q=90"},
+  {title:"ZEBRONICS ZEB-IGLOO",price:490,old:799,discount:"38% off",rating:4,img:"https://m.media-amazon.com/images/I/71gqSJ1uGIL._AC_UF1000,1000_QL80_.jpg"}
+];
+
+const grid = document.getElementById("productGrid");
+products.forEach(p=>{
+  grid.innerHTML += `
+    <div class="product">
+      <img src="${p.img}">
+      <div class="title">${p.title}</div>
+      <div class="ratingBox">${p.rating} ★</div>
+      <div class="priceRow">
+        <span class="price">₹${p.price}</span>
+        <span class="oldPrice">₹${p.old}</span>
+        <span class="discount">${p.discount}</span>
+      </div>
+    </div>`;
+});
+</script>
+
+</body>
+</html>
